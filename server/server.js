@@ -28,7 +28,7 @@ app.post("/api/zodiac", async (req, res) => {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-5-5",
+        model: process.env.CLAUDE_MODEL || "claude-sonnet-5-5",
         max_tokens: 1000,
         messages: [
           {
